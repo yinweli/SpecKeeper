@@ -11,6 +11,13 @@ description: >
 
 Maintain accurate, consistent, and authoritative software design specifications.
 
+## Design Principles
+
+- KISS and YAGNI: when several designs work, prefer the one with the fewest components and states that is easiest to understand, debug, and maintain. If more complexity is needed, state the problem it solves and its cost.
+- Cover the main flow and common cases first; include edge cases in the main design only when they are reasonably likely or high-impact.
+- Do not add abstractions, services, states, settings, or extension points for speculative future needs.
+- Do not extrapolate second- or third-order requirements from hypothetical scenarios; leave questions that do not affect the current decision unexplored.
+
 ## Document Organization
 
 - Store specifications in `Design/` by default.
