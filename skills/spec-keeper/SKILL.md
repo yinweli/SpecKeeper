@@ -22,10 +22,12 @@ Maintain accurate, consistent, and authoritative software design specifications.
 
 - Store specifications in `Design/` by default.
 - Place documents directly in `Design/` or in **one classification subdirectory** (e.g., `Design/會員/登入.md`). Do not create deeper classification directories.
-- `Design/總覽.md` is the entry point: a concise index linking to each specification with a one-line purpose. Keep detailed rules in their responsible documents, not in the overview.
+- `Design/總覽.md` is the entry point: a concise index linking to every document in `Design/` with a one-line purpose. Keep detailed rules in their responsible documents, not in the overview.
 - Use Obsidian by default: Wiki Links (`[[...]]`) for internal documents and Markdown Links for external URLs.
 - Follow explicit project conventions when they differ from these defaults; do not restructure existing documents merely to enforce defaults.
 - Avoid unnecessary directories and empty documents.
+- A temporary design document for in-progress work (e.g. one batch or feature) holds its rules only until the work is merged. At merge, move each rule into its responsible specification and delete the temporary content.
+- If a document is too large to read efficiently or mixes several responsibilities, propose a split to the user instead of splitting it yourself.
 
 ## Document Status
 
@@ -39,7 +41,8 @@ status: 定案   # 定案 | 草稿 | 歷史 | PoC
 
 - Only `定案` documents are authoritative, unless the project designates authority differently.
 - Treat a document without `status` as unconfirmed; do not assume it is `定案`.
-- Set `status` on documents you create. Do not add or change `status` on existing documents unless requested; change to `定案` only when the user confirms.
+- Set `status` on specifications you create. Do not add or change `status` on existing documents unless requested; change to `定案` only when the user confirms.
+- `status` applies to specifications only. The overview, the pending-decisions document, and generated documents carry no `status`. Research and reference material (e.g. competitor studies) carries no `status` and is never authoritative. Operational guides (setup, deployment, manuals) follow the project's convention.
 
 ## Specification Authority
 
@@ -47,25 +50,44 @@ status: 定案   # 定案 | 草稿 | 歷史 | PoC
 - Give each detailed rule one authoritative location; link to it rather than duplicating it.
 - Identify conflicting rules and their sources. Do not silently choose, merge, or overwrite unresolved alternatives.
 - Incorporate only confirmed, current decisions into `定案` specifications; historical discussions provide context only.
-- Write specifications as current rules only. Do not record change history, reasons for a change, or contrasts with superseded designs (e.g. 「不再區分 A 與 B」); remove superseded concepts entirely. Git keeps the history.
+- Write specifications as current rules only. Do not record change history, reasons for a change, contrasts with superseded designs (e.g. 「不再區分 A 與 B」), confirmation dates (e.g. 「2026-11-09 確認：」), or notes about removed content (e.g. 「舊版已移除，可查 Git 歷史」); remove superseded concepts entirely. Git keeps the history.
+- Current state is not history. A document may record where ongoing work currently stands (e.g. the next review's starting commit, items awaiting acceptance) and risks accepted so far; it does not record how that state was reached.
 
 ## Workflow
 
-1. **Discover:** Read `Design/總覽.md`, then only the specifications relevant to the task. Read frontmatter first to check `status`. If the overview is missing, locate documents by filename or search instead of reading `Design/` wholesale.
+1. **Discover:** Read `Design/總覽.md`, then only the specifications relevant to the task. Read frontmatter first to check `status`. For a long document, read its heading outline first (e.g. search for `^#`), then only the relevant sections. If the overview is missing, locate documents by filename or search instead of reading `Design/` wholesale.
 2. **Validate:** Identify confirmed rules, pending items, and conflicts.
 3. **Organize:** Determine which document owns each rule; reuse existing documents where possible.
 4. **Maintain:** Make only the requested specification changes and necessary dependent updates, including `Design/總覽.md` when documents are added, renamed, or removed.
-5. **Verify:** Check terminology, conditions, cross-document references, and affected specifications.
+5. **Verify:** Check terminology, conditions, cross-document references (including section anchors), and affected specifications. When documents were added, renamed, or removed, confirm that every document in `Design/` appears in the overview.
 
 Apply only the steps relevant to the task; do not scan the entire repository without a concrete reason.
 
 ## Pending Decisions
 
-- Record all unresolved issues in one central document, `Design/待決事項.md`, unless the project has an established name or convention. Create it when the first pending item needs recording.
-- Group items by topic. Each item states the required decision with enough context to understand it, e.g. `- 待決：每日登入獎勵是否可補領？`.
-- In the responsible specification, state only that the topic is undecided and link to the pending-decisions document; do not restate the pending item in full.
+Record all unresolved issues in one central document, `Design/待決事項.md`, unless the project has an established name or convention. Create it when the first pending item needs recording.
+
+The pending-decisions document consists of exactly:
+
+1. A title and a one-line purpose.
+2. Open items, grouped under one heading per topic.
+
+Each item is:
+
+```markdown
+## 會員
+
+- 待決：每日登入獎勵是否可補領？（企劃決定）
+  - 背景：連續登入天數影響獎勵等級，漏登入的玩家目前無法追回。
+  - 選項：不可補領；或每月可補領 1 次，消耗道具。
+```
+
+- The question line is required; background (1–3 sentences), options, and who decides are added when known.
+- Put decision logs, progress notes, and workflow instructions in the project's instructions or Git; put reference material in its own document.
+- Items waiting on verification or testing rather than on a decision go in the responsible document's verification section.
+- In the responsible specification, state in one sentence that the topic is undecided and link to its topic section, e.g. `[[待決事項#會員|待決事項]]`; do not restate the item.
 - Never write a pending item into a specification as if it were a confirmed rule.
-- When the user confirms a decision, write it into the responsible specification and remove the item from the pending-decisions document.
+- When the user confirms a decision, write it into the responsible specification and remove the item. When only part is decided, write that part into the specification and keep only the open part in the item.
 
 ## Boundaries
 
