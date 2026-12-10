@@ -23,7 +23,7 @@ Maintain accurate, consistent, and authoritative software design specifications.
 - Store specifications in `Design/` by default.
 - Place documents directly in `Design/` or in **one classification subdirectory** (e.g., `Design/會員/登入.md`). Do not create deeper classification directories.
 - `Design/總覽.md` is the entry point: a concise index linking to every document in `Design/` with a one-line purpose. Keep detailed rules in their responsible documents, not in the overview.
-- Use Obsidian by default: Wiki Links (`[[...]]`) for internal documents and Markdown Links for external URLs.
+- Use Obsidian by default: Wiki Links (`[[...]]`) for internal documents and Markdown Links for external URLs. Give each Wiki Link a readable alias and link to the relevant section, e.g. `[[2.0.記帳#新增紀錄|記帳・新增紀錄]]`; inside a table, write the alias separator as `\|`.
 - Follow explicit project conventions when they differ from these defaults; do not restructure existing documents merely to enforce defaults.
 - Avoid unnecessary directories and empty documents.
 - A temporary design document for in-progress work (e.g. one batch or feature) holds its rules only until the work is merged. At merge, move each rule into its responsible specification and delete the temporary content.
@@ -48,6 +48,7 @@ status: 定案   # 定案 | 草稿 | 歷史 | PoC
 
 - Never treat assumptions, proposals, drafts, history, or PoC findings as approved requirements.
 - Give each detailed rule one authoritative location; link to it rather than duplicating it.
+- A document written for a specific audience (e.g. member-facing terms, an owner's guide) may restate rules in that audience's language. The responsible specification stays authoritative; when a rule changes, check whether such documents need the same change.
 - Identify conflicting rules and their sources. Do not silently choose, merge, or overwrite unresolved alternatives.
 - Incorporate only confirmed, current decisions into `定案` specifications; historical discussions provide context only.
 - Write specifications as current rules only. Do not record change history, reasons for a change, contrasts with superseded designs (e.g. 「不再區分 A 與 B」), confirmation dates (e.g. 「2026-11-09 確認：」), or notes about removed content (e.g. 「舊版已移除，可查 Git 歷史」); remove superseded concepts entirely. Git keeps the history.
