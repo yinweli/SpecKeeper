@@ -1,0 +1,4 @@
+interface:
+  display_name: "SpecKeeper"
+  short_description: "維護設計規格的權威來源、一致性與待決事項"
+  default_prompt: "使用 $spec-keeper 檢查指定設計規格的矛盾、重複定義與待決事項。"

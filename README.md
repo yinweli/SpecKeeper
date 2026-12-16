@@ -2,7 +2,7 @@
 
 **SpecKeeper** 是可供 Claude Code 與 Codex 使用的軟體設計規格管理 Skill，協助維持規格的權威性、一致性與可追溯性。
 
-## 功能
+## 核心能力
 
 - 管理規格的權威來源，區分定案、草稿、未決、歷史與 PoC 資料。
 - 將規則維護於單一主要文件，避免重複定義。
@@ -35,8 +35,12 @@ SpecKeeper/
 ├── CHANGELOG.md
 └── skills/
     └── spec-keeper/
-        └── SKILL.md
+        ├── SKILL.md
+        └── agents/
+            └── openai.yaml
 ```
+
+所有規則集中在單一 `SKILL.md`。`agents/openai.yaml` 提供 Codex 介面使用的顯示名稱、簡短說明與預設提示。
 
 ## 安裝
 
@@ -49,15 +53,26 @@ SpecKeeper/
 
 例如，安裝後應有 `~/.claude/skills/spec-keeper/SKILL.md` 或 `~/.agents/skills/spec-keeper/SKILL.md`。請依實際工具版本確認讀取路徑與重新載入方式。
 
-## 使用情境
+## 使用範例
 
 - 「檢查目前系統規格是否有矛盾或重複定義。」
 - 「把已經定案的遊戲資源規則更新到設計文件。」
 - 「整理歷史討論，標出尚未確認的需求。」
 
-## 維護原則
+## 與其他 Skill 的分工
 
-- 一個 Repository 維護一個主要 Skill；無須依賴其他 Skill。
+- **SpecKeeper：** 建立與維護設計規格，管理定案狀態、權威來源與待決事項。
+- **DocCraft：** 撰寫與改寫給人或 AI 代理讀的文件。
+- **CodeCraft：** 依確認的規格實作程式，並執行相關驗證。
+- **GameVerify：** 以情境試算與對照測試驗證遊戲規則與實作，回報反例與規則缺口。
+- **RepoFlow：** 負責 Git 工作樹、Commit、分支、PR 與合併程序。
+
+每個 Skill 都可以獨立安裝，不強制依賴其他 Skill。專案有更明確的規範時，以專案規範為準。
+
+## 維護
+
+- 版本紀錄見 [CHANGELOG.md](CHANGELOG.md)。
+- 一個 Repository 維護一個主要 Skill。
 - 保持 `SKILL.md` 精簡；只有必要時才加入 `references/`。
 - 先在實際專案驗證觸發、規格衝突處理、未決事項與引用更新，再發行穩定版。
 - 發布公共版本前，請由 Repository 擁有人決定是否加入授權條款（`LICENSE`）。
