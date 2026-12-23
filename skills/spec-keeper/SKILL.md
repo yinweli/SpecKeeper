@@ -3,8 +3,9 @@ name: spec-keeper
 description: >
   Use when creating, organizing, reviewing, or maintaining software design
   specification documents, including conflicts, pending decisions, and consistency
-  across specifications. Not for general coding, debugging, or UI changes unless
-  the task also involves specification documents.
+  across specifications; and when planning or reorganizing a project's top-level
+  directory layout (專案目錄架構、目錄規劃、目錄整理). Not for general coding,
+  debugging, or UI changes unless the task also involves specification documents.
 ---
 
 # SpecKeeper
@@ -28,6 +29,31 @@ Maintain accurate, consistent, and authoritative software design specifications.
 - Avoid unnecessary directories and empty documents.
 - A temporary design document for in-progress work (e.g. one batch or feature) holds its rules only until the work is merged. At merge, move each rule into its responsible specification and delete the temporary content.
 - If a document is too large to read efficiently or mixes several responsibilities, propose a split to the user instead of splitting it yourself.
+
+## Project Directories
+
+Default top-level layout:
+
+| Directory | Contents |
+| --- | --- |
+| `Design/` | Design specifications |
+| `Reference/` | External source material, kept unmodified; at most one level of classification subdirectories |
+| `Report/` | Dated evaluations and reports |
+| `Prototype/` | Throwaway validation builds, one subdirectory each |
+| `Source/` | Production programs |
+| `Test/` | E2E and cross-program tests, and tests whose language prescribes no location |
+| `Tool/` | Maintained project tools |
+| `Deploy/` | Deployment scripts and runtime environment configuration, including containers |
+| `Output/` | Finished artifacts ready to run or publish; Git-ignored |
+| `.tmp/` | Temporary files and intermediates, one subdirectory per task or tool; Git-ignored |
+
+- Create a directory only when it has content. Name top-level directories in singular UpperCamelCase; keep names prescribed by a language, framework, or platform (e.g. `.github/`, `node_modules/`, Flutter's `build/`).
+- `Source/`: put a single program directly in it. With several programs, give each a subdirectory named by role (e.g. `Source/Web/`, `Source/Worker/`), including shared packages and simulators. Put third-party source in `Source/<original name>/` and leave its internal layout unchanged.
+- Keep tests with their program where the language or framework prescribes it (e.g. Go `_test.go`, Flutter `test/`); put other tests in `Test/`.
+- Production code must not depend on `Prototype/`. Keep each prototype's tests and notes in its own subdirectory, and write confirmed rules into `Design/`.
+- Put shared container configuration in `Deploy/Docker/`; keep a program's own `Dockerfile` with that program.
+- Do not move directories in an existing project unless the user asks. Make a requested move a separate change without feature work, and check CI path filters, ignore rules, deployment settings, document links, and local files outside Git.
+- Record the directories a project actually uses in its `CLAUDE.md` or `AGENTS.md`, or in a document they link to; coding tasks do not load this skill.
 
 ## Document Status
 
