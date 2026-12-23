@@ -20,6 +20,7 @@
 - Wiki Link 預設加上易讀的別名並連到章節；表格內的別名分隔符寫成 `\|`。
 - 面向特定讀者的文件可以改寫規則，權威仍在負責的規格；規則變更時，檢查是否需要同步。
 - README 的「與其他 Skill 的分工」加入 GameCraft。
+- 新增專案目錄慣例：`Design/`、`Reference/`、`Report/`、`Prototype/`、`Source/`、`Test/`、`Tool/`、`Deploy/`、`Output/`、`.tmp/`；規劃或整理專案目錄時也會觸發。
 
 ## v2026.11.13.2 — 2026-11-13
 
