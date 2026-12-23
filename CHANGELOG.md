@@ -2,7 +2,7 @@
 
 版號格式為 `vYYYY.MM.DD.N`：發布的年、月、日，加上當天第幾次發布。
 
-## Unreleased
+## v2026.12.23.1 — 2026-12-23
 
 - 新增 `agents/openai.yaml`，供 Codex 介面顯示名稱、簡短說明與預設提示。
 - 版號改為日期式 `vYYYY.MM.DD.N`；原 `v0.1.0`、`v0.2.0` 改記為 `v2026.11.13.1`、`v2026.11.13.2`。
@@ -21,6 +21,7 @@
 - 面向特定讀者的文件可以改寫規則，權威仍在負責的規格；規則變更時，檢查是否需要同步。
 - README 的「與其他 Skill 的分工」加入 GameCraft。
 - 新增專案目錄慣例：`Design/`、`Reference/`、`Report/`、`Prototype/`、`Source/`、`Test/`、`Tool/`、`Deploy/`、`Output/`、`.tmp/`；規劃或整理專案目錄時也會觸發。
+- README 的「維護」新增規則：每個 PR 直接在 CHANGELOG 寫入新版號，不使用 Unreleased。
 
 ## v2026.11.13.2 — 2026-11-13
 

@@ -98,6 +98,7 @@ SpecKeeper/
 ## 維護
 
 - 版本紀錄見 [CHANGELOG.md](CHANGELOG.md)。
+- 每個 PR 直接在 CHANGELOG 寫入新版號，不使用 Unreleased。
 - 一個 Repository 維護一個主要 Skill。
 - 保持 `SKILL.md` 精簡；只有必要時才加入 `references/`。
 - 先在實際專案驗證觸發、規格衝突處理、未決事項與引用更新，再發行穩定版。
